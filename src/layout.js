@@ -6,6 +6,8 @@ const NAV = [['dashboard', 'dashboard', 'الداشبورد'], ['customers', 'us
   ['stock_broadcast', 'megaphone', 'مخزون + بث'], ['guide', 'book', 'شرح النظام'], ['plans', 'crown', 'الاشتراك']];
 
 const head = (t) => html`<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${t}</title>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1e1b4b"><link rel="icon" type="image/png" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
 <link rel="stylesheet" href="/assets/tailwind.css"><link rel="stylesheet" href="/assets/style-pro.css"></head>`;
 
 export const appPage = ({ page, store, dbReady, body }) => html`<!DOCTYPE html><html lang="ar" dir="rtl">${head('Sudan Stores CRM — نظام الاستورات الذكي')}<body>

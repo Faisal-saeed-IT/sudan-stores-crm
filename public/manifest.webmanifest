@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "Sudan Stores CRM",
+  "short_name": "Stores CRM",
+  "description": "نظام بواجهة عربية لإدارة المتاجر السودانية: العملاء والطلبات والمدفوعات والديون والمخزون.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#1e1b4b",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/shots/wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "لوحة التحكم" },
+    { "src": "/shots/narrow.png", "sizes": "720x1280", "type": "image/png", "form_factor": "narrow", "label": "لوحة التحكم في الموبايل" }
+  ],
+  "shortcuts": [
+    { "name": "طلب جديد", "url": "/?page=orders", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "العملاء", "url": "/?page=customers", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
