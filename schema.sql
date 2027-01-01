@@ -1,0 +1,38 @@
+-- جداول Cloudflare D1. ما بتتنفذ تلقائياً: شغّلها بعد ما تنشئ قاعدة البيانات.
+CREATE TABLE IF NOT EXISTS stores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, insta_user TEXT, phone TEXT,
+  city TEXT DEFAULT 'القاهرة', plan TEXT DEFAULT 'trial', status TEXT DEFAULT 'active',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, plan TEXT DEFAULT 'basic',
+  amount REAL DEFAULT 0, currency TEXT DEFAULT 'SDG', receipt_no TEXT, pay_method TEXT DEFAULT 'بنكك',
+  status TEXT DEFAULT 'pending', created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS customers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, name TEXT NOT NULL, phone TEXT, phone2 TEXT,
+  insta_user TEXT, city TEXT DEFAULT 'القاهرة', address TEXT, trust TEXT DEFAULT 'جديد', notes TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, name TEXT NOT NULL, category TEXT DEFAULT 'أخرى',
+  price REAL DEFAULT 0, currency TEXT DEFAULT 'SDG', size_info TEXT,
+  stock_cairo INTEGER DEFAULT 0, stock_portsudan INTEGER DEFAULT 0, stock_riyadh INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS delivery_agents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, name TEXT NOT NULL, phone TEXT, city TEXT,
+  fee REAL DEFAULT 0, created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS orders (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, order_no TEXT UNIQUE, customer_id INTEGER, city TEXT,
+  total REAL DEFAULT 0, currency TEXT DEFAULT 'SDG', status TEXT DEFAULT 'جديد', source TEXT DEFAULT 'انستا',
+  agent_id INTEGER, created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS order_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER, product_id INTEGER, qty INTEGER DEFAULT 1, price REAL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS payments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, order_id INTEGER, method TEXT DEFAULT 'بنكك',
+  amount REAL DEFAULT 0, currency TEXT DEFAULT 'SDG', receipt_no TEXT, status TEXT DEFAULT 'ما مؤكد',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS inquiries (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, name TEXT, phone TEXT, insta_user TEXT, city TEXT,
+  interest TEXT, status TEXT DEFAULT 'جديد', follow_up_date DATE, notes TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS expenses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, store_id INTEGER DEFAULT 1, title TEXT NOT NULL, category TEXT DEFAULT 'شحن',
+  amount REAL DEFAULT 0, currency TEXT DEFAULT 'SDG', exp_date DATE, notes TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO stores(id,name) VALUES(1,'متجري');

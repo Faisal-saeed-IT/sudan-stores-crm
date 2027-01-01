@@ -1,0 +1,16 @@
+{
+  "name": "sudan-stores-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i src/tailwind.css -o public/assets/tailwind.css --minify",
+    "predev": "npm run build && wrangler d1 execute sudan-stores-crm-local -c wrangler.dev.jsonc --local --file=schema.sql",
+    "dev": "wrangler dev -c wrangler.dev.jsonc",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "wrangler": "^4.0.0"
+  }
+}

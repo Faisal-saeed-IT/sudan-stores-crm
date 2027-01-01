@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sudan-stores-crm",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "build": { "command": "npm run build" },
+  "observability": { "enabled": true }
+
+  // قاعدة البيانات: لمن تنشئها، ضيف فاصلة بعد السطر الفوق، وشيل التعليق، وحط الـ ID
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "sudan-stores-crm", "database_id": "PUT-YOUR-ID-HERE" }
+  // ]
+}

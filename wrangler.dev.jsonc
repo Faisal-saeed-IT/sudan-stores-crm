@@ -1,0 +1,11 @@
+// للتشغيل المحلي فقط (npm run dev): قاعدة بيانات على جهازك، بدون كلمة سر.
+{
+  "name": "sudan-stores-crm",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "vars": { "ALLOW_OPEN": "true" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sudan-stores-crm-local", "database_id": "local" }
+  ]
+}

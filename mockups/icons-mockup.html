@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقترح تصميم الأيقونات — سودانا CRM (موك-أب)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ أساسيات صفحة العرض ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:#eef2f7;color:#0f172a;line-height:1.7;-webkit-font-smoothing:antialiased}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.hero{max-width:1440px;margin:0 auto;padding:32px 24px 6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#ede9fe;color:#6d28d9;font-weight:800;font-size:12.5px;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+.hero h1{font-size:30px;font-weight:900;color:#0f172a;margin-bottom:8px;line-height:1.4}
+.hero p{color:#475569;font-size:14.5px;max-width:900px}
+.note{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:12px}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.principle{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.principle .pic{width:38px;height:38px;border-radius:12px;background:#f5f3ff;color:#6d28d9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.principle b{display:block;font-size:13.5px}
+.principle small{color:#64748b;font-size:12px;line-height:1.7;display:block}
+
+.sec{max-width:1440px;margin:0 auto;padding:30px 24px 4px}
+.sec h2{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sec h2 .step{width:30px;height:30px;border-radius:10px;background:#0f172a;color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec .sub{color:#64748b;font-size:13.5px;margin-bottom:14px}
+
+/* ============ إطار التطبيق (محاكاة الداشبورد) ============ */
+.frame-wrap{max-width:1440px;margin:0 auto;padding:14px 24px 8px}
+.app{background:#f1f5f9;border-radius:22px;overflow:hidden;display:flex;align-items:stretch;min-height:640px;
+  box-shadow:0 34px 80px -34px rgba(15,23,42,.5),0 0 0 1px #d7dfeb}
+.pro-sidebar{width:240px;flex-shrink:0;padding:16px;display:flex;flex-direction:column;gap:4px;color:#fff;
+  background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 60%,#4c1d95 100%)}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:0 8px}
+.brand-logo{width:40px;height:40px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;color:#6d28d9;flex-shrink:0}
+.brand-logo .ic{width:23px;height:23px}
+.brand-name{font-weight:800;font-size:15px;line-height:1.5}
+.brand-sub{font-size:12px;color:#ddd6fe;line-height:1.4}
+.nav{display:flex;flex-direction:column;gap:4px}
+.pro-link{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:12px;color:#cbd5e1;font-weight:600;font-size:14px;text-decoration:none;transition:.2s}
+.pro-link:hover{background:rgba(255,255,255,.1);color:#fff}
+.pro-link.active{background:#fff;color:#0f172a;box-shadow:0 8px 18px -8px rgba(2,6,23,.5)}
+.pro-link.active .ic{color:#6d28d9}
+.side-foot{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#ddd6fe}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{background:rgba(255,255,255,.9);border-bottom:1px solid #e2e8f0;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.greet{font-weight:800;color:#1e293b;font-size:15px}
+.pro-badge{padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-block}
+.b-green{background:#dcfce7;color:#15803d}
+.content{flex:1;width:100%;max-width:1152px;margin:0 auto;padding:22px 24px 28px}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.pro-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 20px rgba(15,23,42,.06);border:1px solid #eef2f7}
+.stat-card{display:flex;align-items:center;gap:12px;padding:18px 16px}
+.stat-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 18px -7px var(--glow)}
+.stat-ic .ic{width:22px;height:22px;stroke-width:2.1}
+.s-violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9);--glow:rgba(124,58,237,.55)}
+.s-amber{background:linear-gradient(135deg,#fbbf24,#f59e0b);--glow:rgba(245,158,11,.55)}
+.s-pink{background:linear-gradient(135deg,#f472b6,#ec4899);--glow:rgba(236,72,153,.55)}
+.s-cyan{background:linear-gradient(135deg,#22d3ee,#0891b2);--glow:rgba(6,182,212,.55)}
+.s-green{background:linear-gradient(135deg,#4ade80,#16a34a);--glow:rgba(34,197,94,.55)}
+.stat-num{font-size:20px;font-weight:800;line-height:1.4}
+.stat-label{font-size:12px;color:#64748b;line-height:1.5}
+
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.card-title{font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.title-ic{width:30px;height:30px;border-radius:10px;background:#f5f3ff;color:#6d28d9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.title-ic .ic{width:17px;height:17px;stroke-width:2.1}
+
+.pro-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.pro-table th{background:#f8fafc;color:#64748b;padding:10px;font-weight:700;text-align:center}
+.pro-table th:first-child{border-radius:0 12px 12px 0}
+.pro-table th:last-child{border-radius:12px 0 0 12px}
+.pro-table td{padding:10px;text-align:start}
+.pro-table td.empty{text-align:center;color:#94a3b8;padding:34px 10px}
+
+.qa{display:grid;gap:8px}
+.pro-btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:700;font-size:14px;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);padding:11px 16px;border-radius:14px;box-shadow:0 12px 24px -10px rgba(124,58,237,.6);transition:.2s}
+.pro-btn:hover{transform:translateY(-1px)}
+.qa-item{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#0f172a;font-weight:700;font-size:14px;
+  background:#fff;border:1px solid #eef2f7;border-radius:16px;padding:11px 16px;box-shadow:0 4px 14px -8px rgba(15,23,42,.18);transition:.2s}
+.qa-item:hover{box-shadow:0 10px 22px -10px rgba(15,23,42,.25)}
+.qa-item .ic,.pro-btn .ic{width:19px;height:19px}
+.tip{margin-top:12px;background:#f5f3ff;color:#334155;font-size:12px;padding:12px 14px;border-radius:12px;line-height:1.9}
+
+/* ============ مقارنة قبل / بعد ============ */
+.cmp-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:16px 18px}
+.panel h3{font-size:14.5px;font-weight:800;margin-bottom:10px}
+.compare{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.compare th{color:#64748b;font-weight:700;font-size:12px;padding:8px 10px;text-align:start}
+.compare td{padding:8px 10px;border-top:1px solid #f1f5f9;vertical-align:middle}
+.compare td.lbl{font-weight:700}
+.tile{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.tile-old{background:#f1f5f9;color:#64748b}
+.tile-new{background:#ede9fe;color:#6d28d9}
+.tile svg{width:28px;height:28px}
+.tile svg.ic{width:28px;height:28px}
+.arrow{color:#cbd5e1;width:16px;height:16px}
+
+.badge-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:12px 0}
+.badge-row + .badge-row{border-top:1px dashed #e2e8f0}
+.tag{font-size:11.5px;font-weight:800;padding:3px 12px;border-radius:999px;flex-shrink:0}
+.tag-old{background:#f1f5f9;color:#64748b}
+.tag-new{background:#ede9fe;color:#6d28d9}
+.bw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bw small{font-size:11px;color:#64748b}
+.old-ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff}
+.old-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.old-ic .ic{width:22px;height:22px}
+.badge-note{font-size:12px;color:#64748b;margin-top:6px}
+
+/* ============ لوحة الأيقونات ============ */
+.icons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.ic-tile{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ic-chip{width:46px;height:46px;border-radius:14px;background:#f5f3ff;color:#6d28d9;display:flex;align-items:center;justify-content:center}
+.ic-chip .ic{width:22px;height:22px}
+.ic-name{font-size:12.5px;font-weight:700;color:#334155;line-height:1.5}
+.ic-key{font-size:10.5px;color:#94a3b8;direction:ltr;font-family:ui-monospace,Consolas,monospace}
+
+.plan{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px 20px;font-size:13.5px;color:#334155}
+.plan li{margin-inline-start:18px;margin-bottom:4px}
+.plan code{background:#f1f5f9;border-radius:6px;padding:1px 7px;font-size:12px;direction:ltr;display:inline-block}
+footer{max-width:1440px;margin:0 auto;padding:26px 24px 40px;color:#94a3b8;font-size:12px;text-align:center}
+
+/* ============ استجابة ============ */
+@media (max-width:1180px){
+  .principles{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .cmp-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .pro-sidebar{display:none}
+  .cols{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:24px}
+}
+@media (max-width:560px){
+  .principles{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= تعريف الأيقونات المقترحة (نمط Lucide — شبكة 24، خط 1.9، أطراف دائرية) ================= -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2.5"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2.5"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01"/><path d="M18 12h.01"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6"/><path d="M22 19h-6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-plus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= المقدمة ================= -->
+<header class="hero">
+  <span class="kicker"><svg class="ic" style="width:15px;height:15px"><use href="#i-crown"/></svg> موك-أب تصميم — مقترح تطوير الأيقونات</span>
+  <h1>تطوير نظام الأيقونات — سودانا CRM</h1>
+  <p>مقترح لتوحيد كل أيقونات النظام ضمن عائلة واحدة احترافية (نمط خطي حديث: شبكة 24×24، سماكة خط موحّدة 1.9، أطراف وزوايا دائرية)، مع تحسين شكل شارات الإحصائيات والأزرار دون تغيير هوية الألوان أو تخطيط الشاشة.</p>
+  <div class="note">⚠️ هذه معاينة تصميم فقط (Mockup) — لم يُعدَّل أي ملف من ملفات النظام بعد.</div>
+
+  <div class="principles">
+    <div class="principle"><span class="pic"><svg class="ic"><use href="#i-dashboard"/></svg></span><div><b>عائلة أيقونات واحدة</b><small>بدل خلط Heroicons مع مسارات مرسومة يدوياً — كل الأيقونات بنفس الأسلوب والوزن البصري.</small></div></div>
+    <div class="principle"><span class="pic"><svg class="ic"><use href="#i-box"/></svg></span><div><b>شارات إحصائيات متدرجة</b><small>خلفية Gradient مع توهج ناعم وحدّ علوي مضيء بدل اللون المسطّح.</small></div></div>
+    <div class="principle"><span class="pic"><svg class="ic"><use href="#i-check"/></svg></span><div><b>تمييز العنصر النشط</b><small>القائمة النشطة تحتفظ بالخلفية البيضاء مع أيقونة بنفسجية مميزة.</small></div></div>
+    <div class="principle"><span class="pic"><svg class="ic"><use href="#i-user-plus"/></svg></span><div><b>أزرار أوضح</b><small>أيقونة لكل زر إجراء سريع + شريحة أيقونة بجانب عناوين البطاقات.</small></div></div>
+  </div>
+</header>
+
+<!-- ================= 1) محاكاة الداشبورد ================= -->
+<section class="sec">
+  <h2><span class="step">1</span> الشكل المقترح داخل الداشبورد</h2>
+  <div class="sub">محاكاة مطابقة للشاشة الحالية (نفس الألوان والتخطيط) مع استبدال الأيقونات وشارات الإحصائيات بالتصميم الجديد.</div>
+</section>
+
+<div class="frame-wrap">
+  <div class="app">
+    <!-- القائمة الجانبية -->
+    <aside class="pro-sidebar">
+      <div class="brand">
+        <div class="brand-logo"><svg class="ic"><use href="#i-bag"/></svg></div>
+        <div>
+          <div class="brand-name">سودانا CRM</div>
+          <div class="brand-sub">astore</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="pro-link active"><svg class="ic"><use href="#i-dashboard"/></svg> الداشبورد</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-users"/></svg> العملاء</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-bag"/></svg> المنتجات</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-box"/></svg> الطلبات</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-card"/></svg> المدفوعات</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-truck"/></svg> المناديب</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-chart"/></svg> التقارير</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-chat"/></svg> الاستفسارات</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-cash"/></svg> الديون</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-receipt"/></svg> مصاريف وأرباح</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-clipboard"/></svg> الجرد اليومي</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-megaphone"/></svg> مخزون + بث</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-team"/></svg> الموظفين</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-book"/></svg> شرح النظام</a>
+        <a class="pro-link"><svg class="ic"><use href="#i-crown"/></svg> الاشتراك</a>
+      </nav>
+      <div class="side-foot">Faisal Saeed • trial</div>
+    </aside>
+
+    <!-- المحتوى -->
+    <div class="main">
+      <div class="topbar">
+        <div class="greet">مرحباً Faisal Saeed 👋</div>
+        <span class="pro-badge b-green">✨ trial نشط</span>
+      </div>
+
+      <div class="content">
+        <!-- بطاقات الإحصائيات -->
+        <div class="stats">
+          <div class="pro-card stat-card">
+            <div class="stat-ic s-violet"><svg class="ic"><use href="#i-box"/></svg></div>
+            <div><div class="stat-num">0</div><div class="stat-label">الطلبات</div></div>
+          </div>
+          <div class="pro-card stat-card">
+            <div class="stat-ic s-amber"><svg class="ic"><use href="#i-plus-circle"/></svg></div>
+            <div><div class="stat-num">0</div><div class="stat-label">طلبات جديدة</div></div>
+          </div>
+          <div class="pro-card stat-card">
+            <div class="stat-ic s-pink"><svg class="ic"><use href="#i-users"/></svg></div>
+            <div><div class="stat-num">0</div><div class="stat-label">العملاء</div></div>
+          </div>
+          <div class="pro-card stat-card">
+            <div class="stat-ic s-cyan"><svg class="ic"><use href="#i-bag"/></svg></div>
+            <div><div class="stat-num">0</div><div class="stat-label">المنتجات</div></div>
+          </div>
+          <div class="pro-card stat-card">
+            <div class="stat-ic s-green"><svg class="ic"><use href="#i-cash"/></svg></div>
+            <div><div class="stat-num">0</div><div class="stat-label">المتحصل</div></div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <!-- أحدث الطلبات -->
+          <section class="pro-card">
+            <h3 class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-box"/></svg></span> أحدث الطلبات</h3>
+            <table class="pro-table">
+              <thead>
+                <tr><th>رقم</th><th>العميل</th><th>المبلغ</th><th>الحالة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="4" class="empty">لسه ما في طلبات — البداية بإضافة عميل ومنتج</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- إجراءات سريعة -->
+          <section class="pro-card">
+            <h3 class="card-title"><span class="title-ic"><svg class="ic"><use href="#i-plus"/></svg></span> إجراءات سريعة</h3>
+            <div class="qa">
+              <a class="pro-btn"><svg class="ic"><use href="#i-user-plus"/></svg> عميل جديد</a>
+              <a class="qa-item"><svg class="ic"><use href="#i-box"/></svg> طلب جديد</a>
+              <a class="qa-item"><svg class="ic"><use href="#i-bag"/></svg> منتج جديد</a>
+              <a class="qa-item"><svg class="ic"><use href="#i-crown"/></svg> ترقية الاشتراك</a>
+            </div>
+            <div class="tip">💡 نصيحة اليوم: الاستورات البترد خلال 10 دقائق بتبيع 3 أضعاف. فعّلي الرد السريع من صفحة الطلبات.</div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 2) قبل / بعد ================= -->
+<section class="sec">
+  <h2><span class="step">2</span> مقارنة قبل وبعد</h2>
+  <div class="sub">الأيقونات الحالية المرسومة يدوياً مقابل البدائل المقترحة من نفس عائلة الأيقونات الموحّدة.</div>
+</section>
+
+<div class="frame-wrap">
+  <div class="cmp-grid">
+
+    <!-- جدول مقارنة الأيقونات -->
+    <div class="panel">
+      <h3>الأيقونات غير الموحّدة (8 أيقونات)</h3>
+      <table class="compare">
+        <thead>
+          <tr><th>الاستخدام</th><th>الحالي</th><th>المقترح</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lbl">التقارير</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-chart"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">الاستفسارات</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-chat"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">الديون</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v10H3zM12 14a2 2 0 100-4 2 2 0 000 4zM6 10v.01M18 14v.01"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-cash"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">مصاريف وأرباح</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-receipt"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">الجرد اليومي</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4h6v3H9zM9 5H5v16h14V5h-4M9 14l2 2 4-4"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-clipboard"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">مخزون + بث</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 10v4h3l9 5V5l-9 5zM19 9a4 4 0 010 6"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-megaphone"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">الموظفين</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M19 8v6M16 11h6"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-team"/></svg></div></td>
+          </tr>
+          <tr>
+            <td class="lbl">شرح النظام</td>
+            <td><div class="tile tile-old"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></div></td>
+            <td><div class="tile tile-new"><svg class="ic" style="width:28px;height:28px"><use href="#i-book"/></svg></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- مقارنة الشارات -->
+    <div class="panel">
+      <h3>شارات بطاقات الإحصائيات</h3>
+      <div class="badge-row">
+        <span class="tag tag-old">الحالي</span>
+        <div class="bw"><span class="old-ic" style="background:#7c3aed"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg></span><small>الطلبات</small></div>
+        <div class="bw"><span class="old-ic" style="background:#f59e0b"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></span><small>طلبات جديدة</small></div>
+        <div class="bw"><span class="old-ic" style="background:#ec4899"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg></span><small>العملاء</small></div>
+        <div class="bw"><span class="old-ic" style="background:#06b6d4"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg></span><small>المنتجات</small></div>
+        <div class="bw"><span class="old-ic" style="background:#22c55e"><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg></span><small>المتحصل</small></div>
+      </div>
+      <div class="badge-row">
+        <span class="tag tag-new">المقترح</span>
+        <div class="bw"><span class="stat-ic s-violet"><svg class="ic"><use href="#i-box"/></svg></span><small>الطلبات</small></div>
+        <div class="bw"><span class="stat-ic s-amber"><svg class="ic"><use href="#i-plus-circle"/></svg></span><small>طلبات جديدة</small></div>
+        <div class="bw"><span class="stat-ic s-pink"><svg class="ic"><use href="#i-users"/></svg></span><small>العملاء</small></div>
+        <div class="bw"><span class="stat-ic s-cyan"><svg class="ic"><use href="#i-bag"/></svg></span><small>المنتجات</small></div>
+        <div class="bw"><span class="stat-ic s-green"><svg class="ic"><use href="#i-cash"/></svg></span><small>المتحصل</small></div>
+      </div>
+      <div class="badge-note">ملاحظة: أيقونة «المتحصل» أصبحت ورقة نقدية بدل بطاقة الدفع حتى لا تتشابه مع أيقونة «المدفوعات»، وأيقونة «طلبات جديدة» أصبحت دائرة زائد لتمييزها عن زر الإضافة العام.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= 3) لوحة الأيقونات الكاملة ================= -->
+<section class="sec">
+  <h2><span class="step">3</span> لوحة الأيقونات الموحّدة</h2>
+  <div class="sub">كل أيقونات النظام بعد التوحيد — نفس الشبكة، نفس السماكة، نفس الأطراف الدائرية.</div>
+</section>
+
+<div class="frame-wrap" style="padding-bottom:20px">
+  <div class="icons-grid">
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-dashboard"/></svg></span><span class="ic-name">الداشبورد</span><span class="ic-key">dashboard</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-users"/></svg></span><span class="ic-name">العملاء</span><span class="ic-key">users</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-bag"/></svg></span><span class="ic-name">المنتجات</span><span class="ic-key">bag</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-box"/></svg></span><span class="ic-name">الطلبات</span><span class="ic-key">box</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-card"/></svg></span><span class="ic-name">المدفوعات</span><span class="ic-key">card</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-truck"/></svg></span><span class="ic-name">المناديب</span><span class="ic-key">truck</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-chart"/></svg></span><span class="ic-name">التقارير</span><span class="ic-key">chart</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-chat"/></svg></span><span class="ic-name">الاستفسارات</span><span class="ic-key">chat</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-cash"/></svg></span><span class="ic-name">الديون / المتحصل</span><span class="ic-key">cash</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-receipt"/></svg></span><span class="ic-name">مصاريف وأرباح</span><span class="ic-key">receipt</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-clipboard"/></svg></span><span class="ic-name">الجرد اليومي</span><span class="ic-key">clipboard</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-megaphone"/></svg></span><span class="ic-name">مخزون + بث</span><span class="ic-key">megaphone</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-team"/></svg></span><span class="ic-name">الموظفين</span><span class="ic-key">team</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-book"/></svg></span><span class="ic-name">شرح النظام</span><span class="ic-key">book</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-crown"/></svg></span><span class="ic-name">الاشتراك</span><span class="ic-key">crown</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-check"/></svg></span><span class="ic-name">الأدمن العام</span><span class="ic-key">check</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-search"/></svg></span><span class="ic-name">البحث</span><span class="ic-key">search</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-logout"/></svg></span><span class="ic-name">تسجيل الخروج</span><span class="ic-key">logout</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-plus"/></svg></span><span class="ic-name">إضافة</span><span class="ic-key">plus</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-plus-circle"/></svg></span><span class="ic-name">طلبات جديدة</span><span class="ic-key">plus-circle</span></div>
+    <div class="ic-tile"><span class="ic-chip"><svg class="ic"><use href="#i-user-plus"/></svg></span><span class="ic-name">عميل جديد</span><span class="ic-key">user-plus</span></div>
+  </div>
+</div>
+
+<!-- ================= خطة التنفيذ ================= -->
+<section class="sec">
+  <h2><span class="step">4</span> ما الذي سيتغيّر عند الموافقة؟</h2>
+  <div class="sub">تعديلات محدودة وآمنة، بدون أي تغيير في المنطق أو قاعدة البيانات.</div>
+  <div class="plan">
+    <ul>
+      <li><code>includes/icons.php</code> — استبدال مسارات الأيقونات القديمة (خصوصاً الثمانية المرسومة يدوياً) بالمسارات الموحّدة الجديدة، ورفع سماكة الخط إلى <code>1.9</code> مع أطراف دائرية.</li>
+      <li><code>assets/style-pro.css</code> — تحديث شكل <code>.stat-ic</code> (تدرّج لوني + توهج ناعم) وتلوين أيقونة العنصر النشط في القائمة، ولمسات بسيطة على أزرار الإجراءات السريعة.</li>
+      <li><code>pages/dashboard.php</code> — تعديل بسيط جداً: إضافة أيقونة لزر «عميل جديد»، تغيير أيقونة «المتحصل» إلى <code>cash</code>، واستخدام <code>plus-circle</code> لـ«طلبات جديدة»، وشريحة أيقونة بجانب عنوان «إجراءات سريعة».</li>
+    </ul>
+  </div>
+</section>
+
+<footer>موك-أب تصميم مستقل — ملف <span dir="ltr">mockups/icons-mockup.html</span> — لم يتم تعديل أي ملف من ملفات النظام.</footer>
+
+</body>
+</html>
